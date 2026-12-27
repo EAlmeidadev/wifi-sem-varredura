@@ -4,7 +4,7 @@
 
 A small **Bash** script that removes the periodic latency spikes some Linux laptops get on Wi-Fi when the signal is weak.
 
-> **Status:** early version. The logic was tested in simulation, but the installed script has not been confirmed on a real Wi-Fi card yet. Reports are welcome in the issues.
+> **Status:** early version, confirmed on one machine so far: KDE neon (Ubuntu 24.04 base), NetworkManager 1.46, wpa_supplicant 2.10 and a Realtek RTL8852BE. Reports from other systems are welcome in the issues.
 
 ## The problem
 
@@ -17,7 +17,7 @@ Measured on a laptop with a Realtek RTL8852BE, on 5 GHz at about -74 dBm, 300 pi
 | Average | 6.9 ms | 1.7 ms |
 | Worst spike | 205 ms | 8 ms |
 
-In this test the scan was turned off by pinning the network to one access point. The script turns off the same scan without pinning anything.
+In this test the scan was turned off by pinning the network to one access point. The script turns off the same scan without pinning anything. To confirm it, the scan was forced to run about every 12 seconds and then the script was run, 36 seconds each: scans went from 2 to 0, the average from 12.3 to 1.4 ms and the worst spike from 118 to 4 ms.
 
 ## Do I have this problem?
 
@@ -71,7 +71,7 @@ It installs a NetworkManager dispatcher script in `/etc/NetworkManager/dispatche
 
 Um script pequeno em **Bash** que elimina os picos periódicos de latência que alguns notebooks com Linux têm no Wi-Fi quando o sinal é fraco.
 
-> **Situação:** versão inicial. A lógica foi testada em simulação, mas o script instalado ainda não foi confirmado em uma placa Wi-Fi real. Relatos são bem-vindos nas issues.
+> **Situação:** versão inicial, confirmada em uma máquina até agora: KDE neon (base Ubuntu 24.04), NetworkManager 1.46, wpa_supplicant 2.10 e placa Realtek RTL8852BE. Relatos de outros sistemas são bem-vindos nas issues.
 
 ## O problema
 
@@ -84,7 +84,7 @@ Medido em um notebook com Realtek RTL8852BE, no 5 GHz com cerca de -74 dBm, com 
 | Média | 6,9 ms | 1,7 ms |
 | Pior pico | 205 ms | 8 ms |
 
-Nesse teste, a busca foi desligada prendendo a rede a um ponto de acesso. O script desliga a mesma busca sem prender nada.
+Nesse teste, a busca foi desligada prendendo a rede a um ponto de acesso. O script desliga a mesma busca sem prender nada. Para confirmar, a busca foi forçada a rodar a cada 12 segundos, mais ou menos, e depois o script foi executado, com 36 segundos em cada caso: as buscas foram de 2 para 0, a média de 12,3 para 1,4 ms e o pior pico de 118 para 4 ms.
 
 ## Eu tenho esse problema?
 
